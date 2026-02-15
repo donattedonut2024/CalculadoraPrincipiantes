@@ -1,0 +1,199 @@
+/* ============ Header ============ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border-radius: 0 0 24px 24px;
+    background: var(--bg-card);
+    padding: 16px 24px;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.logoLink {
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity var(--transition);
+}
+
+.logoLink:hover {
+    opacity: 0.8;
+}
+
+.logoWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logoTitle {
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brand-pink);
+    margin: 0;
+}
+
+.logoSubtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--brand-mint);
+}
+
+.nav {
+    display: none;
+    gap: 8px;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .nav {
+        display: flex;
+    }
+}
+
+.menuContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dotsBtn {
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.dotsBtn:hover {
+    box-shadow: var(--shadow-md);
+    background: var(--bg-hover);
+    border-color: var(--brand-pink);
+    color: var(--brand-pink);
+}
+
+@media (min-width: 1024px) {
+    .dotsBtn {
+        display: none;
+    }
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 200px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 100;
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdownItem {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.dropdownItem:hover {
+    background: var(--bg-hover);
+    color: var(--brand-pink);
+}
+
+.navBtn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.navBtn:hover {
+    box-shadow: var(--shadow-md);
+    background: var(--bg-hover);
+    border-color: var(--brand-pink);
+    color: var(--brand-pink);
+}
+
+.themeBtn {
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid var(--brand-purple);
+    background: var(--bg-card);
+    color: var(--brand-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.themeBtn:hover {
+    background: var(--brand-purple);
+    color: var(--text-on-dark);
+}

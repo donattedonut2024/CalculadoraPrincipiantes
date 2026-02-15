@@ -1,0 +1,141 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    box-shadow: var(--shadow-card);
+    animation: slideUp 0.3s ease-out;
+    border: 1px solid var(--border-card);
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.close:hover {
+    background: var(--bg-secondary);
+    color: var(--brand-pink);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.iconTitle {
+    color: var(--brand-pink);
+    width: 32px;
+    height: 32px;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btnOption {
+    height: auto !important;
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    border: 2px solid var(--border-card) !important;
+    transition: all 0.2s !important;
+}
+
+.btnOption:hover {
+    background: var(--bg-secondary) !important;
+    border-color: var(--brand-pink) !important;
+    transform: translateY(-2px);
+}
+
+.btnIcon {
+    flex-shrink: 0;
+}
+
+.btnText {
+    display: flex;
+    flex-direction: column;
+}
+
+.btnText strong {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.btnText span {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.cancelBtn {
+    color: var(--text-secondary) !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

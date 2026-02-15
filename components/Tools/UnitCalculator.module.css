@@ -1,0 +1,43 @@
+/* ============ UnitCalculator ============ */
+.wrapper {
+    background: var(--bg-card);
+    padding-bottom: 8px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.result {
+    border-top: 1px dashed var(--border-light);
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.resultLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.resultValue {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-pink);
+}

@@ -1,0 +1,407 @@
+/* ============ Page Layout (shared) ============ */
+.page {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    padding-bottom: 80px;
+}
+
+.container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.containerNarrow {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.footer {
+    margin-top: 80px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Main 2-column layout */
+.mainLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+@media (min-width: 1024px) {
+    .mainLayout {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 32px;
+        align-items: start;
+    }
+}
+
+/* Right sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Back button area */
+.backRow {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Dashboard stat grid */
+.statGrid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+    .statGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .statGrid {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.statLabel {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.statHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+}
+
+.statTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Dashboard activity */
+.activityGrid {
+    display: grid;
+    gap: 16px;
+}
+
+.activityRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 8px;
+}
+
+.activityRow:last-child {
+    border-bottom: none;
+}
+
+.activityName {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.activityDate {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.activityAmount {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.activityBadge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: var(--radius-full);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.activityBadgeVendido {
+    background: rgba(46, 125, 50, 0.1);
+    color: var(--brand-green);
+}
+
+.activityBadgeOther {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-muted);
+}
+
+.activityEmpty {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* History page */
+.historyGrid {
+    display: grid;
+    gap: 16px;
+}
+
+.pageTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--brand-pink);
+}
+
+.historyCard {
+    border-left: 4px solid var(--border-light);
+    transition: box-shadow var(--transition);
+}
+
+.historyCard:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.historyVendido {
+    border-left-color: var(--brand-green);
+    background: rgba(46, 125, 50, 0.03);
+}
+
+.historyModelo {
+    border-left-color: var(--brand-purple);
+    background: rgba(171, 71, 188, 0.03);
+}
+
+.historyContent {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .historyContent {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px;
+    }
+}
+
+.historyInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.historyNameRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.historyName {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.historyBadge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-light);
+    background: var(--bg-hover);
+    color: var(--text-muted);
+}
+
+.historyBadgeVendido {
+    background: rgba(46, 125, 50, 0.1);
+    color: var(--brand-green);
+    border-color: rgba(46, 125, 50, 0.2);
+    font-weight: 700;
+}
+
+.historyPrices {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.historyPriceHL {
+    font-weight: 600;
+    color: var(--brand-pink);
+}
+
+.historyActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+@media (max-width: 639px) {
+    .historyActions {
+        width: 100%;
+    }
+}
+
+.historyActionBtn {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.historyDeleteBtn {
+    height: 32px;
+    padding: 0 8px;
+}
+
+.iconBlue {
+    color: #0288d1;
+}
+
+.iconPurple {
+    color: #7b1fa2;
+}
+
+/* Login page */
+.loginPage {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    padding: 16px;
+}
+
+.loginWrap {
+    width: 100%;
+    max-width: 28rem;
+}
+
+.loginHeader {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.loginTitle {
+    font-size: 28px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brand-pink);
+}
+
+.loginSubtitle {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.loginInputWrap {
+    position: relative;
+}
+
+.loginIcon {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    z-index: 1;
+}
+
+.loginError {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brand-red);
+    text-align: center;
+}
+
+.loginHint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 16px;
+}
+
+/* Kits page */
+.kitsWrap {
+    background: var(--bg-card);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(255, 89, 131, 0.05);
+    border: 1px solid rgba(255, 89, 131, 0.1);
+}
+
+@media (min-width: 1024px) {
+    .kitsWrap {
+        padding: 40px;
+    }
+}
+
+.kitsHeader {
+    margin-bottom: 32px;
+}
+
+.kitsTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brand-pink);
+}
+
+.kitsSubtitle {
+    color: var(--text-muted);
+}
+
+/* Config page */
+.configStack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.configInputStack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.configNote {
+    font-size: 12px;
+    color: var(--brand-red);
+    text-align: center;
+}
+
+.configUploadWrap {
+    position: relative;
+}
+
+.configHiddenInput {
+    display: none;
+}

@@ -1,0 +1,39 @@
+/* ============ A4Calculator ============ */
+.wrapper {
+    background: var(--bg-card);
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.resultBox {
+    margin-top: 8px;
+    border-radius: var(--radius-md);
+    background: #fff8e1;
+    padding: 8px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-primary);
+    border: 1px dashed #ffe0b2;
+}
+
+[data-theme="dark"] .resultBox {
+    background: rgba(251, 140, 0, 0.1);
+    border-color: rgba(251, 140, 0, 0.3);
+}

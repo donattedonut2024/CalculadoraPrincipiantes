@@ -1,0 +1,125 @@
+/* ============ CalculatorResult ============ */
+.card {
+    margin-top: 32px;
+    border-color: rgba(255, 89, 131, 0.3);
+    background: var(--brand-light-pink);
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Detail box */
+.detailBox {
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    opacity: 0.9;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.detailTitle {
+    font-weight: 700;
+    color: var(--brand-pink);
+    margin-bottom: 8px;
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border-light);
+    margin-bottom: 4px;
+}
+
+.detailRow:last-child {
+    border-bottom: none;
+}
+
+.noBorder {
+    border-bottom: none;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.divider {
+    border: none;
+    border-top: 1px dashed var(--border-light);
+    margin: 8px 0;
+}
+
+.detailSpacer {
+    margin-top: 16px;
+    padding-top: 8px;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.green {
+    color: var(--brand-green);
+}
+
+/* Price */
+.priceSection {
+    text-align: center;
+}
+
+.priceLabel {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.priceValue {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--brand-green);
+    margin-top: 4px;
+}
+
+/* Action buttons grid */
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .actions {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.actionWide {
+    grid-column: span 2;
+}
+
+@media (min-width: 640px) {
+    .actionWide {
+        grid-column: span 1;
+    }
+}
+
+.actionSmall {
+    font-size: 12px;
+}

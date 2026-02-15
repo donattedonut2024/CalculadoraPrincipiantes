@@ -1,0 +1,207 @@
+.card {
+    border: 2px dashed var(--brand-purple);
+    background: var(--bg-card);
+}
+
+.instructionBox {
+    background: var(--bg-hover);
+    padding: 12px;
+    border-radius: 12px;
+    border-left: 4px solid var(--brand-purple);
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.uploadBox {
+    border: 2px dashed var(--border-input);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+}
+
+.uploadLabel {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.uploadText {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Preview */
+.previewWrap {
+    display: flex;
+    justify-content: center;
+    background: rgba(171, 71, 188, 0.08);
+    padding: 16px;
+    border-radius: 16px;
+}
+
+.canvas {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 0.75;
+    /* Legacy striped background (Rayas Pastel) */
+    background: linear-gradient(to bottom,
+            #fff9c4 0%, #fff9c4 25%,
+            #e1bee7 25%, #e1bee7 50%,
+            #b2ebf2 50%, #b2ebf2 75%,
+            #f8bbd0 75%, #f8bbd0 100%);
+    padding: 15px;
+    text-align: center;
+    border-radius: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flyerCard {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 3px dashed white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.canvasBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--brand-pink);
+}
+
+.canvasHeader {
+    margin-top: 5px;
+    margin-bottom: 2px;
+}
+
+.canvasTitle {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+    margin: 5px 0;
+}
+
+.canvasSubtitle {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--brand-mint);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.canvasImage {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-hover);
+    margin-bottom: 8px;
+    border: 1px solid var(--border-light);
+}
+
+.canvasImgWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.canvasImg {
+    object-fit: cover;
+}
+
+.canvasPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.canvasPrice {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--brand-pink);
+    color: white;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+    font-size: 16px;
+    transform: rotate(-2deg);
+}
+
+.canvasFooter {
+    margin-top: 10px;
+    border-top: 2px dotted #eee;
+    padding-top: 8px;
+}
+
+.canvasFooterText {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555;
+    line-height: 1.3;
+}
+
+.canvasBrand {
+    margin: auto auto 0 auto;
+    font-size: 10px;
+    background: #fff;
+    padding: 4px 12px;
+    border-radius: 8px;
+    display: block;
+    width: fit-content;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #999;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.instaHandle {
+    color: #ff6b93;
+}
+
+.expiration {
+    color: var(--brand-pink);
+    font-size: 9px;
+    margin-bottom: 4px;
+}

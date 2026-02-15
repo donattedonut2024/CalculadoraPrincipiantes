@@ -1,0 +1,144 @@
+/* ============ Button ============ */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* --- Variants --- */
+.default {
+    background: var(--brand-pink);
+    color: var(--text-on-dark);
+}
+
+.default:hover {
+    opacity: 0.9;
+}
+
+.brand {
+    background: linear-gradient(45deg, var(--brand-pink), #ff8fa9);
+    color: var(--text-on-dark);
+    box-shadow: var(--shadow-button);
+}
+
+.brand:hover {
+    box-shadow: var(--shadow-button-hover);
+    transform: translateY(-2px);
+}
+
+.brand:active {
+    transform: scale(0.95);
+}
+
+.mint {
+    background: var(--brand-mint);
+    color: var(--text-on-dark);
+    box-shadow: 0 4px 12px rgba(38, 198, 218, 0.2);
+}
+
+.mint:hover {
+    opacity: 0.9;
+}
+
+.purple {
+    background: var(--brand-purple);
+    color: var(--text-on-dark);
+}
+
+.purple:hover {
+    opacity: 0.9;
+}
+
+.danger {
+    background: #e53935;
+    color: white;
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+}
+
+.danger:hover {
+    background: #d32f2f;
+    box-shadow: 0 6px 16px rgba(229, 57, 53, 0.3);
+}
+
+.outline {
+    background: transparent;
+    border: 2px solid var(--border-input);
+    color: var(--text-primary);
+}
+
+.outline:hover {
+    background: var(--bg-hover);
+}
+
+.ghost {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.ghost:hover {
+    background: var(--bg-hover);
+}
+
+.link {
+    background: transparent;
+    color: var(--brand-pink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* --- Sizes --- */
+.sizeDefault {
+    height: 44px;
+    padding: 0 16px;
+}
+
+.sizeSm {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+}
+
+.sizeLg {
+    height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+    border-radius: 16px;
+}
+
+.sizeIcon {
+    height: 40px;
+    width: 40px;
+    padding: 0;
+}
+
+/* --- Loading --- */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

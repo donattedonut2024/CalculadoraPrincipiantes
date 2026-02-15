@@ -1,0 +1,541 @@
+/* ============ CalculatorForm ============ */
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* --- Cards con borde lateral (proyecto / materiales / costos) --- */
+.cardPink {
+    border-left: 4px solid var(--brand-pink);
+}
+
+.cardMint {
+    border-left: 4px solid var(--brand-mint);
+}
+
+.cardOrange {
+    border-left: 4px solid #fb8c00;
+}
+
+.cardTitle {
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.titlePink {
+    color: var(--brand-pink);
+}
+
+.titleMint {
+    color: var(--brand-mint);
+}
+
+.titleOrange {
+    color: #fb8c00;
+}
+
+/* --- Section Headers (h3) --- */
+.sectionTitle {
+    font-size: 15px;
+    font-weight: 700;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px dashed var(--border-dashed);
+}
+
+.sectionMint {
+    color: var(--brand-mint);
+}
+
+.sectionPurple {
+    color: var(--brand-purple);
+}
+
+/* --- Quick Add Box --- */
+.quickAddBox {
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(38, 198, 218, 0.2);
+    background: linear-gradient(135deg, rgba(38, 198, 218, 0.03), transparent);
+    box-shadow: var(--shadow-sm);
+    animation: zoomIn 0.2s ease-out;
+}
+
+.quickAddTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-mint);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.quickAddGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.quickAddRow {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* --- Material / Product rows --- */
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.rowEnd {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.flex1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.flex2 {
+    flex: 2;
+    min-width: 0;
+}
+
+/* --- Add buttons --- */
+.addBtn {
+    height: 56px;
+    width: 64px;
+    padding: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition);
+}
+
+.addBtn:hover {
+    transform: translateY(-4px);
+}
+
+.stockBtn {
+    height: 56px;
+    width: 56px;
+    padding: 0;
+    border-radius: 16px;
+    border: 2px solid #ffe0b2;
+    background: #fff8e1;
+    color: #fb8c00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.stockBtn:hover {
+    background: #ffe0b2;
+    color: #e65100;
+}
+
+[data-theme="dark"] .stockBtn {
+    background: rgba(251, 140, 0, 0.1);
+    border-color: rgba(251, 140, 0, 0.3);
+    color: #ffb74d;
+}
+
+/* --- New Insumo button --- */
+.newInsumoBtn {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(38, 198, 218, 0.1);
+    color: var(--brand-mint);
+    border: 1px solid rgba(38, 198, 218, 0.2);
+    padding: 0 16px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: inherit;
+}
+
+.newInsumoBtn:hover {
+    background: var(--brand-mint);
+    color: white;
+}
+
+/* --- Separator --- */
+.separator {
+    border: none;
+    border-top: 1px dashed var(--border-light);
+    margin: 8px 0;
+}
+
+/* --- Manual Product Accordion --- */
+.accordion {
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.accordionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 16px;
+    background: var(--bg-hover);
+    transition: background var(--transition);
+}
+
+.accordionHeader:hover {
+    background: var(--border-light);
+}
+
+.accordionLabel {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accordionBadge {
+    background: var(--border-light);
+    color: var(--text-muted);
+    border-radius: var(--radius-full);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.catalogBtn {
+    width: 100%;
+    height: 44px;
+    background: rgba(41, 182, 246, 0.1);
+    color: #0288d1;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.catalogBtn:hover {
+    background: #0288d1;
+    color: white;
+}
+
+.accordionBody {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Save to catalog button */
+.saveBtn {
+    height: 44px;
+    width: 44px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: rgba(171, 71, 188, 0.1);
+    color: var(--brand-purple);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.saveBtn:hover {
+    background: var(--brand-purple);
+    color: white;
+}
+
+.manualAddBtn {
+    width: 100%;
+    height: 44px;
+    background: rgba(171, 71, 188, 0.1);
+    color: var(--brand-purple);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.manualAddBtn:hover {
+    background: var(--brand-purple);
+    color: white;
+    border-color: rgba(171, 71, 188, 0.2);
+}
+
+/* --- Items List --- */
+.itemsTitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.itemsList {
+    border-radius: 16px;
+    background: var(--bg-card);
+    padding: 8px;
+    border: 2px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    min-height: 100px;
+}
+
+.itemsEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 0;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.itemsEmptyText {
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.itemRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    transition: background var(--transition);
+}
+
+.itemRow:hover {
+    background: var(--bg-hover);
+}
+
+.itemLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.itemBadge {
+    background: rgba(255, 89, 131, 0.1);
+    color: var(--brand-pink);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.itemName {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.itemRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.itemPrice {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.itemDelete {
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    cursor: pointer;
+    transition: all var(--transition);
+    opacity: 0;
+}
+
+.itemRow:hover .itemDelete {
+    opacity: 1;
+}
+
+.itemDelete:hover {
+    color: var(--brand-red);
+    background: rgba(229, 57, 53, 0.05);
+}
+
+/* --- Grid 2 cols --- */
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* --- Profitability Card --- */
+.profitCard {
+    border: none;
+    box-shadow: 0 8px 32px rgba(38, 198, 218, 0.3);
+    background: linear-gradient(135deg, var(--brand-mint), #00acc1);
+    color: white;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.profitCard:hover {
+    transform: scale(1.01);
+}
+
+.profitBg1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(40%, -40%);
+    filter: blur(40px);
+}
+
+.profitBg2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    transform: translate(-30%, 30%);
+    filter: blur(30px);
+}
+
+.profitContent {
+    padding: 32px 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.profitLabel {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.profitRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profitPercent {
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+}
+
+.calculateBtn {
+    width: 100%;
+    height: 64px;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--brand-pink);
+    background: white;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    border-bottom: 4px solid rgba(0, 0, 0, 0.1);
+    transition: all var(--transition);
+}
+
+.calculateBtn:active {
+    border-bottom-width: 0;
+    transform: translateY(4px);
+}
+
+/* --- Content spacing --- */
+.contentSpaced {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contentTight {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
