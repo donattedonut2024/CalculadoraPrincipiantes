@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { ConfigObj, Material, Producto, DatosGlobales } from "@/types";
 import { persistenceService } from "@/services/persistence";
+import { supabase } from "@/lib/supabase";
 
 interface DataContextType {
     materiales: Material[];
@@ -35,27 +36,37 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     const [historial, setHistorial] = useState<DatosGlobales[]>([]);
     const [config, setConfig] = useState<ConfigObj>({ hora: 0, desgaste: 0 });
 
-    // Load from persistence on mount
-    useEffect(() => {
-        const loadData = async () => {
-            const savedMats = await persistenceService.getMateriales();
-            if (savedMats) {
-                // Ensure stock property exists
-                setMateriales(savedMats.map((m: Material) => ({ ...m, stock: m.stock ?? 0 })));
-            }
+    const loadData = React.useCallback(async () => {
+        const savedMats = await persistenceService.getMateriales();
+        if (savedMats) {
+            setMateriales(savedMats.map((m: Material) => ({ ...m, stock: m.stock ?? 0 })));
+        }
 
-            const savedProds = await persistenceService.getProductos();
-            if (savedProds) setProductos(savedProds);
+        const savedProds = await persistenceService.getProductos();
+        if (savedProds) setProductos(savedProds);
 
-            const savedHist = await persistenceService.getHistorial();
-            if (savedHist) setHistorial(savedHist);
+        const savedHist = await persistenceService.getHistorial();
+        if (savedHist) setHistorial(savedHist);
 
-            const savedConfig = await persistenceService.getConfig();
-            if (savedConfig) setConfig((prev) => ({ ...prev, ...savedConfig }));
-        };
-
-        loadData();
+        const savedConfig = await persistenceService.getConfig();
+        if (savedConfig) setConfig((prev) => ({ ...prev, ...savedConfig }));
     }, []);
+
+    // Load from persistence on mount and on auth change
+    useEffect(() => {
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+            if (session) {
+                loadData();
+            }
+        });
+
+        // Initial load
+        loadData();
+
+        return () => {
+            subscription.unsubscribe();
+        };
+    }, [loadData]);
 
     // Persist helpers
     const saveMats = async (mats: Material[]) => {

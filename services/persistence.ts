@@ -168,13 +168,18 @@ class SupabasePersistence implements PersistenceService {
             .from('configuracion')
             .select('*')
             .eq('user_id', userId)
-            .single();
+            .maybeSingle();
 
         if (error) {
             console.error('Error fetching config:', error);
             return null;
         }
-        return data as ConfigObj;
+
+        if (!data) return { hora: 0, desgaste: 0 };
+        return {
+            hora: data.hora || 0,
+            desgaste: data.desgaste || 0
+        } as ConfigObj;
     }
 
     async saveConfig(config: ConfigObj): Promise<void> {
